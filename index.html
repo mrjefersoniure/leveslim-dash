@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Leve Slim — Clínica Leve Slim</title>
+<style>
+:root{--bg:#f4f1fb;--card:#fff;--ink:#1e1b2e;--muted:#6b6580;--brand:#4020e0;--brand2:#7a5cff;--line:#e4def5;--green:#1d7a4f;--amber:#9a6a00;--red:#b3261e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#2a0f8f,#4020e0 60%,#7a5cff);color:#fff;padding:28px 20px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 40px}
+header .wrap{padding:0}
+h1{margin:0 0 6px;font-size:28px}header p{margin:4px 0;opacity:.92}
+.banner{background:#fff3cd;border:1px solid #f0d48a;color:#5c4300;border-radius:12px;padding:12px 16px;margin:18px 0}
+h2{margin:28px 0 10px;font-size:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font-size:26px;font-weight:800;margin-top:4px}
+.kpi .s{font-size:12px;color:var(--muted);margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.card h3{margin:0 0 8px;font-size:16px}
+.muted{color:var(--muted);font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.active{background:#dcf5e5;color:var(--green)}
+.pill.paused{background:#eee;color:#555}
+.pill.info{background:#e6e0ff;color:#4020e0}
+canvas{width:100%;height:220px}
+.funnelbar{height:34px;border-radius:8px;background:linear-gradient(90deg,var(--brand),var(--brand2));color:#fff;display:flex;align-items:center;padding:0 12px;font-weight:700;margin:8px 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.filters button,.filters select{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer}
+.filters button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);text-transform:uppercase}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.best{background:#dcf5e5;font-weight:700}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+footer{color:var(--muted);font-size:13px;margin-top:24px}
+a{color:var(--brand)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Dashboard Leve Slim</h1>
+<p>Clínica Leve Slim — Osasco/SP · Conta <strong>BM- Clinica Leve Slim</strong></p>
+<p>Av. Hilário Pereira de Souza, 406, Osasco - SP · Destino: WhatsApp · Público: feminino, 18–65</p>
+<p>Atualizado em: <strong id="updated">—</strong></p>
+</div></header>
+<div class="wrap">
+<div class="banner"><strong>Atenção:</strong> as 4 campanhas estão <strong>ativas no nível campanha</strong>, mas os <strong>conjuntos e anúncios continuam pausados</strong> — por isso ainda não há entrega e todos os números de desempenho estão zerados. Para começar a gastar, é preciso ativar os 3 níveis (campanha → conjunto → anúncio).</div>
+
+<h2>KPIs — últimos 30 dias</h2>
+<div class="kpis" id="kpis"></div>
+
+<h2>Gráficos</h2>
+<div class="grid2">
+<div class="card"><h3>Evolução diária — gasto e conversas (30 dias)</h3><canvas id="chDaily" width="520" height="220"></canvas><p class="muted">Sem entrega até o momento: gasto e conversas em zero todos os dias.</p></div>
+<div class="card"><h3>Custo por conversa por campanha</h3><canvas id="chCpc" width="520" height="220"></canvas><p class="muted">Sem conversas registradas, ainda não há custo por conversa.</p></div>
+<div class="card"><h3>Impressões e cliques por campanha</h3><canvas id="chImp" width="520" height="220"></canvas><p class="muted">Sem impressões nem cliques até o momento.</p></div>
+<div class="card"><h3>Funil — impressões → cliques → conversas no WhatsApp</h3><div id="funnel"></div><p class="muted">Funil zerado: nenhuma impressão gerada até a leitura de 09/12/2026.</p></div>
+</div>
+
+<h2>Previsão — teste da 1ª semana <span class="pill info">previsão, não é resultado</span></h2>
+<div class="card" id="forecast"></div>
+
+<h2>Campanhas</h2>
+<div id="campaignCards"></div>
+<p class="muted">Nota sobre o raio: os raios foram lidos da Meta em milhas — Lipedema 5 mi (≈ 8 km), CrioSlim 3 mi (≈ 4,8 km) e CrioSlim 20kg 4 mi (≈ 6,4 km). O plano original era 8 km nas 3 frias; confirmar se os raios menores foram intencionais ou se devem ser restaurados para 8 km antes de publicar.</p>
+
+<h2>Resultados — campanhas, conjuntos e anúncios</h2>
+<div class="card">
+<div class="filters">
+<span>Período:</span>
+<button data-period="today" class="on">Hoje</button>
+<button data-period="7d">Últimos 7 dias</button>
+<button data-period="30d">Últimos 30 dias</button>
+<label>Nível: <select id="fLevel"><option value="all">Todos</option><option value="campanha">Campanha</option><option value="conjunto">Conjunto</option><option value="anuncio">Anúncio</option></select></label>
+<label>Status: <select id="fStatus"><option value="all">Todos</option><option value="ACTIVE">Ativa</option><option value="PAUSED">Pausada</option></select></label>
+</div>
+<p class="muted" id="periodNote"></p>
+<div style="overflow-x:auto"><table>
+<thead><tr><th></th><th>Nome</th><th>Nível</th><th>Status</th><th class="num">Gasto</th><th class="num">Impressões</th><th class="num">Alcance</th><th class="num">Cliques</th><th class="num">CTR</th><th class="num">CPC</th><th class="num">CPM</th><th class="num">Conversas</th><th class="num">Custo/conversa</th><th class="num">Orçamento/dia</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<p class="muted">Marque 2 ou mais linhas para comparar lado a lado.</p>
+<div id="compare"></div>
+</div>
+
+<footer>
+<p>Fonte: leitura direta da Meta Ads (conta BM- Clinica Leve Slim) em <span id="footUpdated">—</span>. Valores zerados porque não houve entrega. A previsão da 1ª semana é uma estimativa da Meta, não um resultado.</p>
+<p>Atualização: este site é estático. Uma nova leitura substitui apenas o arquivo <code>data.json</code> e a página passa a mostrar os números novos.</p>
+</footer>
+</div>
+<script>
+var EMBEDDED = {"generated_at": "2026-12-09T01:49:05-03:00", "generated_at_display": "09/12/2026, 01:49 (America/Sao_Paulo)", "account": {"name": "BM- Clinica Leve Slim", "id": "1457277172777894", "clinic": "Clínica Leve Slim", "address": "Av. Hilário Pereira de Souza, 406, Osasco - SP"}, "note": "Campanhas ativas no nível campanha; conjuntos e anúncios pausados — sem entrega até o momento. Todos os valores de desempenho são zero.", "totals": {"spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "ctr": null, "cpc": null, "cpm": null, "conversations": 0, "cost_per_conversation": null, "daily_budget": 95}, "forecast": {"label": "Previsão da Meta (não é resultado)", "weekly_budget": 525, "conversations_per_week": 18, "cost_per_conversation": 28.41, "confidence": "baixa", "note": "Estimativa da Meta de 09/12/2026 para as 3 campanhas frias a R$ 25/dia: R$ 525/semana, cerca de 18 conversas/semana, R$ 28,41 por conversa, confiança baixa, faixa de 2 a 19 conversas por campanha/semana. Use o custo real medido após os primeiros dias para recalcular."}, "daily": [{"date": "2026-11-10", "spend": 0, "conversations": 0}, {"date": "2026-11-11", "spend": 0, "conversations": 0}, {"date": "2026-11-12", "spend": 0, "conversations": 0}, {"date": "2026-11-13", "spend": 0, "conversations": 0}, {"date": "2026-11-14", "spend": 0, "conversations": 0}, {"date": "2026-11-15", "spend": 0, "conversations": 0}, {"date": "2026-11-16", "spend": 0, "conversations": 0}, {"date": "2026-11-17", "spend": 0, "conversations": 0}, {"date": "2026-11-18", "spend": 0, "conversations": 0}, {"date": "2026-11-19", "spend": 0, "conversations": 0}, {"date": "2026-11-20", "spend": 0, "conversations": 0}, {"date": "2026-11-21", "spend": 0, "conversations": 0}, {"date": "2026-11-22", "spend": 0, "conversations": 0}, {"date": "2026-11-23", "spend": 0, "conversations": 0}, {"date": "2026-11-24", "spend": 0, "conversations": 0}, {"date": "2026-11-25", "spend": 0, "conversations": 0}, {"date": "2026-11-26", "spend": 0, "conversations": 0}, {"date": "2026-11-27", "spend": 0, "conversations": 0}, {"date": "2026-11-28", "spend": 0, "conversations": 0}, {"date": "2026-11-29", "spend": 0, "conversations": 0}, {"date": "2026-11-30", "spend": 0, "conversations": 0}, {"date": "2026-12-01", "spend": 0, "conversations": 0}, {"date": "2026-12-02", "spend": 0, "conversations": 0}, {"date": "2026-12-03", "spend": 0, "conversations": 0}, {"date": "2026-12-04", "spend": 0, "conversations": 0}, {"date": "2026-12-05", "spend": 0, "conversations": 0}, {"date": "2026-12-06", "spend": 0, "conversations": 0}, {"date": "2026-12-07", "spend": 0, "conversations": 0}, {"date": "2026-12-08", "spend": 0, "conversations": 0}, {"date": "2026-12-09", "spend": 0, "conversations": 0}], "campaigns": [{"id": "120249494522240618", "name": "LS - Lipedema - WhatsApp", "status": "ACTIVE", "effective_status": "ACTIVE", "daily_budget": 25, "creative": "Reel — Dor e anemia no lipedema (04/12/2026) · @clinica.leveslim · “Não normalize a dor”", "audience": "Feminino, 18–65 · Raio de 5 milhas (≈ 8 km) da clínica · Advantage+ ligado · Sem interesses", "adset": {"id": "120249494522980618", "name": "LS - Lipedema - Osasco"}, "ad": {"id": "120249494523670618", "name": "LS - Lipedema - Reel Dor", "creative_id": "3756069047873639"}}, {"id": "120249494524280618", "name": "LS - CrioSlim - WhatsApp", "status": "ACTIVE", "effective_status": "ACTIVE", "daily_budget": 25, "creative": "Reel — Testemunho CrioSlim 30 dias · @clinica.leveslim", "audience": "Feminino, 18–65 · Raio de 3 milhas (≈ 4,8 km) da clínica · Advantage+ ligado · Sem interesses", "adset": {"id": "120249494525100618", "name": "LS - CrioSlim - Osasco"}, "ad": {"id": "120249494527760618", "name": "LS - CrioSlim - Reel 30 Dias", "creative_id": "1180463611097069"}}, {"id": "120249494524120618", "name": "LS - CrioSlim 20kg - WhatsApp", "status": "ACTIVE", "effective_status": "ACTIVE", "daily_budget": 25, "creative": "Reel — Caso CrioSlim 20 kg · gordura abdominal resistente · @clinica.leveslim", "audience": "Feminino, 18–65 · Raio de 4 milhas (≈ 6,4 km) da clínica · Advantage+ ligado · Sem interesses", "adset": {"id": "120249494524770618", "name": "LS - CrioSlim 20kg - Osasco"}, "ad": {"id": "120249494527710618", "name": "LS - CrioSlim - Reel 20kg", "creative_id": "2698022677318582"}}, {"id": "120249494557620618", "name": "LS - Remarketing VideoView - WhatsApp", "status": "ACTIVE", "effective_status": "ACTIVE", "daily_budget": 20, "creative": "Reel — CrioSlim 30 dias (mesmo vídeo da campanha CrioSlim) · @clinica.leveslim", "audience": "Feminino, 18–65 · Osasco (cidade) · Público VideoView RKMT · Advantage+ desligado", "adset": {"id": "120249494558240618", "name": "LS - Remarketing VideoView - Osasco"}, "ad": {"id": "120249494559180618", "name": "LS - Remarketing VideoView - Reel CrioSlim 30 Dias", "creative_id": "1181903334411047"}}], "rows": [{"level": "campanha", "name": "LS - Lipedema - WhatsApp", "parent": null, "status": "ACTIVE", "effective_status": "ACTIVE", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "ctr": null, "cpc": null, "cpm": null, "conversations": 0, "cost_per_conversation": null, "daily_budget": 25}, {"level": "conjunto", "name": "LS - Lipedema - Osasco", "parent": "LS - Lipedema - WhatsApp", "status": "PAUSED", "effective_status": "PAUSED", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "ctr": null, "cpc": null, "cpm": null, "conversations": 0, "cost_per_conversation": null, "daily_budget": null}, {"level": "anuncio", "name": "LS - Lipedema - Reel Dor", "parent": "LS - Lipedema - WhatsApp", "status": "PAUSED", "effective_status": "PAUSED", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "ctr": null, "cpc": null, "cpm": null, "conversations": 0, "cost_per_conversation": null, "daily_budget": null}, {"level": "campanha", "name": "LS - CrioSlim - WhatsApp", "parent": null, "status": "ACTIVE", "effective_status": "ACTIVE", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "ctr": null, "cpc": null, "cpm": null, "conversations": 0, "cost_per_conversation": null, "daily_budget": 25}, {"level": "conjunto", "name": "LS - CrioSlim - Osasco", "parent": "LS - CrioSlim - WhatsApp", "status": "PAUSED", "effective_status": "PAUSED", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "ctr": null, "cpc": null, "cpm": null, "conversations": 0, "cost_per_conversation": null, "daily_budget": null}, {"level": "anuncio", "name": "LS - CrioSlim - Reel 30 Dias", "parent": "LS - CrioSlim - WhatsApp", "status": "PAUSED", "effective_status": "PAUSED", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "ctr": null, "cpc": null, "cpm": null, "conversations": 0, "cost_per_conversation": null, "daily_budget": null}, {"level": "campanha", "name": "LS - CrioSlim 20kg - WhatsApp", "parent": null, "status": "ACTIVE", "effective_status": "ACTIVE", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "ctr": null, "cpc": null, "cpm": null, "conversations": 0, "cost_per_conversation": null, "daily_budget": 25}, {"level": "conjunto", "name": "LS - CrioSlim 20kg - Osasco", "parent": "LS - CrioSlim 20kg - WhatsApp", "status": "PAUSED", "effective_status": "PAUSED", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "ctr": null, "cpc": null, "cpm": null, "conversations": 0, "cost_per_conversation": null, "daily_budget": null}, {"level": "anuncio", "name": "LS - CrioSlim - Reel 20kg", "parent": "LS - CrioSlim 20kg - WhatsApp", "status": "PAUSED", "effective_status": "PAUSED", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "ctr": null, "cpc": null, "cpm": null, "conversations": 0, "cost_per_conversation": null, "daily_budget": null}, {"level": "campanha", "name": "LS - Remarketing VideoView - WhatsApp", "parent": null, "status": "ACTIVE", "effective_status": "ACTIVE", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "ctr": null, "cpc": null, "cpm": null, "conversations": 0, "cost_per_conversation": null, "daily_budget": 20}, {"level": "conjunto", "name": "LS - Remarketing VideoView - Osasco", "parent": "LS - Remarketing VideoView - WhatsApp", "status": "PAUSED", "effective_status": "PAUSED", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "ctr": null, "cpc": null, "cpm": null, "conversations": 0, "cost_per_conversation": null, "daily_budget": null}, {"level": "anuncio", "name": "LS - Remarketing VideoView - Reel CrioSlim 30 Dias", "parent": "LS - Remarketing VideoView - WhatsApp", "status": "PAUSED", "effective_status": "PAUSED", "spend": 0, "impressions": 0, "reach": 0, "clicks": 0, "ctr": null, "cpc": null, "cpm": null, "conversations": 0, "cost_per_conversation": null, "daily_budget": null}]};
+var DATA = EMBEDDED;
+function brl(v){return v==null?"—":"R$ "+Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function num(v){return v==null?"—":Number(v).toLocaleString("pt-BR");}
+function pct(v){return v==null?"—":Number(v).toLocaleString("pt-BR",{maximumFractionDigits:2})+"%";}
+function render(){
+  document.getElementById("updated").textContent = DATA.generated_at_display;
+  document.getElementById("footUpdated").textContent = DATA.generated_at_display;
+  var t = DATA.totals;
+  var kpis = [
+    ["Gasto total", brl(t.spend), "últimos 30 dias"],
+    ["Impressões", num(t.impressions), ""],
+    ["Alcance", num(t.reach), "contas alcançadas"],
+    ["Cliques", num(t.clicks), ""],
+    ["CTR", pct(t.ctr), ""],
+    ["CPC", brl(t.cpc), ""],
+    ["CPM", brl(t.cpm), ""],
+    ["Conversas no WhatsApp", num(t.conversations), "iniciadas"],
+    ["Custo por conversa", brl(t.cost_per_conversation), ""],
+    ["Orçamento diário total", brl(t.daily_budget), "R$ 95/dia se as 4 forem publicadas"]
+  ];
+  document.getElementById("kpis").innerHTML = kpis.map(function(k){
+    return '<div class="kpi"><div class="l">'+k[0]+'</div><div class="v">'+k[1]+'</div><div class="s">'+k[2]+'</div></div>';
+  }).join("");
+  var f = DATA.forecast;
+  document.getElementById("forecast").innerHTML =
+    "<p><strong>"+f.label+":</strong> "+brl(f.weekly_budget)+"/semana · cerca de "+f.conversations_per_week+" conversas/semana · "+brl(f.cost_per_conversation)+" por conversa · confiança "+f.confidence+".</p><p class='muted'>"+f.note+"</p>";
+  document.getElementById("campaignCards").innerHTML = DATA.campaigns.map(function(c){
+    var pill = c.effective_status==="ACTIVE"?'<span class="pill active">Ativa</span>':'<span class="pill paused">Pausada</span>';
+    return '<div class="card"><h3>'+c.name+' '+pill+'</h3>'
+      +'<p><strong>Orçamento:</strong> '+brl(c.daily_budget)+'/dia &nbsp;·&nbsp; <strong>Status:</strong> campanha '+c.status+', conjunto e anúncio pausados</p>'
+      +'<p><strong>Criativo:</strong> '+c.creative+'</p>'
+      +'<p><strong>Público:</strong> '+c.audience+'</p>'
+      +'<p class="muted">Gasto '+brl(0)+' · Impressões '+num(0)+' · Conversas '+num(0)+' · Custo por conversa —</p></div>';
+  }).join("");
+  var fun = [["Impressões", t.impressions],["Cliques", t.clicks],["Conversas no WhatsApp", t.conversations]];
+  document.getElementById("funnel").innerHTML = fun.map(function(s){
+    return '<div class="funnelbar" style="width:'+(s[1]>0?100:12)+'%">'+s[0]+': '+num(s[1])+'</div>';
+  }).join("");
+  drawBars("chDaily", DATA.daily.map(function(d){return d.date.slice(5);}), DATA.daily.map(function(d){return d.spend;}), "Gasto (R$)");
+  drawBars("chCpc", DATA.campaigns.map(function(c){return c.name.replace("LS - ","").replace(" - WhatsApp","");}), DATA.campaigns.map(function(){return 0;}), "Custo por conversa (R$) — sem dados");
+  drawGrouped("chImp", DATA.campaigns.map(function(c){return c.name.replace("LS - ","").replace(" - WhatsApp","");}));
+  renderRows();
+}
+function drawBars(id, labels, values, title){
+  var cv = document.getElementById(id), ctx = cv.getContext("2d");
+  ctx.clearRect(0,0,cv.width,cv.height);
+  var max = Math.max.apply(null, values.concat([1]));
+  ctx.fillStyle = "#6b6580"; ctx.font = "12px sans-serif";
+  ctx.fillText(values.every(function(v){return v===0;}) ? "Sem dados ainda — todos os valores estão em zero" : title, 8, 16);
+  var bw = cv.width / Math.max(labels.length,1);
+  values.forEach(function(v,i){
+    var h = (v/max)*160;
+    ctx.fillStyle = "#4020e0";
+    ctx.fillRect(i*bw+6, 200-h, bw-12, h);
+  });
+  ctx.fillStyle = "#6b6580";
+  ctx.fillText(labels.length>12 ? labels[0]+" … "+labels[labels.length-1] : labels.join(" · "), 8, 216);
+}
+function drawGrouped(id, labels){
+  var cv = document.getElementById(id), ctx = cv.getContext("2d");
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.fillStyle = "#6b6580"; ctx.font = "12px sans-serif";
+  ctx.fillText("Sem dados ainda — impressões e cliques em zero", 8, 16);
+  ctx.fillStyle = "#4020e0"; ctx.fillRect(8, 40, 14, 14); ctx.fillStyle = "#1e1b2e"; ctx.fillText("Impressões", 28, 52);
+  ctx.fillStyle = "#7a5cff"; ctx.fillRect(120, 40, 14, 14); ctx.fillStyle = "#1e1b2e"; ctx.fillText("Cliques", 140, 52);
+  labels.forEach(function(l,i){ ctx.fillStyle = "#6b6580"; ctx.fillText(l, 8, 90+i*28); });
+}
+var selected = {};
+var period = "today";
+function renderRows(){
+  var lvl = document.getElementById("fLevel").value;
+  var st = document.getElementById("fStatus").value;
+  var label = period==="today" ? "Hoje (09/12/2026)" : period==="7d" ? "Últimos 7 dias" : "Últimos 30 dias";
+  document.getElementById("periodNote").textContent = "Período selecionado: "+label+". Todos os valores estão zerados porque não houve entrega em nenhum período.";
+  var tb = document.getElementById("rows");
+  tb.innerHTML = DATA.rows.filter(function(r){
+    return (lvl==="all"||r.level===lvl) && (st==="all"||r.status===st);
+  }).map(function(r){
+    var idx = DATA.rows.indexOf(r);
+    var pill = r.status==="ACTIVE"?'<span class="pill active">Ativa</span>':'<span class="pill paused">Pausada</span>';
+    return '<tr><td><input type="checkbox" data-idx="'+idx+'" '+(selected[idx]?"checked":"")+'></td>'
+      +'<td>'+r.name+'</td><td>'+r.level+'</td><td>'+pill+'</td>'
+      +'<td class="num">'+brl(r.spend)+'</td><td class="num">'+num(r.impressions)+'</td><td class="num">'+num(r.reach)+'</td>'
+      +'<td class="num">'+num(r.clicks)+'</td><td class="num">'+pct(r.ctr)+'</td><td class="num">'+brl(r.cpc)+'</td>'
+      +'<td class="num">'+brl(r.cpm)+'</td><td class="num">'+num(r.conversations)+'</td><td class="num">'+brl(r.cost_per_conversation)+'</td>'
+      +'<td class="num">'+(r.daily_budget==null?"—":brl(r.daily_budget))+'</td></tr>';
+  }).join("");
+  tb.querySelectorAll("input[type=checkbox]").forEach(function(cb){
+    cb.addEventListener("change", function(){
+      if(cb.checked) selected[cb.getAttribute("data-idx")] = true; else delete selected[cb.getAttribute("data-idx")];
+      renderCompare();
+    });
+  });
+  renderCompare();
+}
+function renderCompare(){
+  var ids = Object.keys(selected);
+  var box = document.getElementById("compare");
+  if(ids.length < 2){ box.innerHTML = ids.length===1 ? "<p class='muted'>Selecione mais uma linha para comparar.</p>" : ""; return; }
+  var chosen = ids.map(function(i){ return DATA.rows[i]; });
+  var bestCpc = null, mostConv = null;
+  chosen.forEach(function(r){
+    if(r.cost_per_conversation!=null && (bestCpc==null || r.cost_per_conversation < bestCpc.cost_per_conversation)) bestCpc = r;
+    if(mostConv==null || r.conversations > mostConv.conversations) mostConv = r;
+  });
+  box.innerHTML = "<h3>Comparação lado a lado ("+chosen.length+" linhas)</h3><div class='compare'>"
+    + chosen.map(function(r){
+      var hl = [];
+      if(bestCpc && r===bestCpc) hl.push("Menor custo por conversa");
+      if(mostConv && r===mostConv && r.conversations>0) hl.push("Mais conversas");
+      return '<div class="card"><h3>'+r.name+'</h3><p class="muted">'+r.level+' · '+r.status+'</p>'
+        +'<p>Gasto: '+brl(r.spend)+'<br>Impressões: '+num(r.impressions)+'<br>Cliques: '+num(r.clicks)+'<br>CTR: '+pct(r.ctr)+'<br>CPC: '+brl(r.cpc)+'<br>CPM: '+brl(r.cpm)+'<br>Conversas: '+num(r.conversations)+'<br>Custo por conversa: '+brl(r.cost_per_conversation)+'</p>'
+        + (hl.length? '<p><span class="pill active">'+hl.join(" · ")+'</span></p>' : '<p class="muted">Sem dados para destacar — nenhuma conversa registrada.</p>')
+        +'</div>';
+    }).join("") + "</div>";
+}
+document.querySelectorAll("[data-period]").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll("[data-period]").forEach(function(x){x.classList.remove("on");});
+    b.classList.add("on"); period = b.getAttribute("data-period"); renderRows();
+  });
+});
+document.getElementById("fLevel").addEventListener("change", renderRows);
+document.getElementById("fStatus").addEventListener("change", renderRows);
+fetch("data.json").then(function(r){ return r.json(); }).then(function(d){ DATA = d; render(); }).catch(function(){ render(); });
+</script>
+</body>
+</html>

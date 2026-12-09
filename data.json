@@ -1,0 +1,463 @@
+{
+  "generated_at": "2026-12-09T01:49:05-03:00",
+  "generated_at_display": "09/12/2026, 01:49 (America/Sao_Paulo)",
+  "account": {
+    "name": "BM- Clinica Leve Slim",
+    "id": "1457277172777894",
+    "clinic": "Clínica Leve Slim",
+    "address": "Av. Hilário Pereira de Souza, 406, Osasco - SP"
+  },
+  "note": "Campanhas ativas no nível campanha; conjuntos e anúncios pausados — sem entrega até o momento. Todos os valores de desempenho são zero.",
+  "totals": {
+    "spend": 0,
+    "impressions": 0,
+    "reach": 0,
+    "clicks": 0,
+    "ctr": null,
+    "cpc": null,
+    "cpm": null,
+    "conversations": 0,
+    "cost_per_conversation": null,
+    "daily_budget": 95
+  },
+  "forecast": {
+    "label": "Previsão da Meta (não é resultado)",
+    "weekly_budget": 525,
+    "conversations_per_week": 18,
+    "cost_per_conversation": 28.41,
+    "confidence": "baixa",
+    "note": "Estimativa da Meta de 09/12/2026 para as 3 campanhas frias a R$ 25/dia: R$ 525/semana, cerca de 18 conversas/semana, R$ 28,41 por conversa, confiança baixa, faixa de 2 a 19 conversas por campanha/semana. Use o custo real medido após os primeiros dias para recalcular."
+  },
+  "daily": [
+    {
+      "date": "2026-11-10",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-11",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-12",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-13",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-14",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-15",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-16",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-17",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-18",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-19",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-20",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-21",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-22",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-23",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-24",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-25",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-26",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-27",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-28",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-29",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-11-30",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-12-01",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-12-02",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-12-03",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-12-04",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-12-05",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-12-06",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-12-07",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-12-08",
+      "spend": 0,
+      "conversations": 0
+    },
+    {
+      "date": "2026-12-09",
+      "spend": 0,
+      "conversations": 0
+    }
+  ],
+  "campaigns": [
+    {
+      "id": "120249494522240618",
+      "name": "LS - Lipedema - WhatsApp",
+      "status": "ACTIVE",
+      "effective_status": "ACTIVE",
+      "daily_budget": 25,
+      "creative": "Reel — Dor e anemia no lipedema (04/12/2026) · @clinica.leveslim · “Não normalize a dor”",
+      "audience": "Feminino, 18–65 · Raio de 5 milhas (≈ 8 km) da clínica · Advantage+ ligado · Sem interesses",
+      "adset": {
+        "id": "120249494522980618",
+        "name": "LS - Lipedema - Osasco"
+      },
+      "ad": {
+        "id": "120249494523670618",
+        "name": "LS - Lipedema - Reel Dor",
+        "creative_id": "3756069047873639"
+      }
+    },
+    {
+      "id": "120249494524280618",
+      "name": "LS - CrioSlim - WhatsApp",
+      "status": "ACTIVE",
+      "effective_status": "ACTIVE",
+      "daily_budget": 25,
+      "creative": "Reel — Testemunho CrioSlim 30 dias · @clinica.leveslim",
+      "audience": "Feminino, 18–65 · Raio de 3 milhas (≈ 4,8 km) da clínica · Advantage+ ligado · Sem interesses",
+      "adset": {
+        "id": "120249494525100618",
+        "name": "LS - CrioSlim - Osasco"
+      },
+      "ad": {
+        "id": "120249494527760618",
+        "name": "LS - CrioSlim - Reel 30 Dias",
+        "creative_id": "1180463611097069"
+      }
+    },
+    {
+      "id": "120249494524120618",
+      "name": "LS - CrioSlim 20kg - WhatsApp",
+      "status": "ACTIVE",
+      "effective_status": "ACTIVE",
+      "daily_budget": 25,
+      "creative": "Reel — Caso CrioSlim 20 kg · gordura abdominal resistente · @clinica.leveslim",
+      "audience": "Feminino, 18–65 · Raio de 4 milhas (≈ 6,4 km) da clínica · Advantage+ ligado · Sem interesses",
+      "adset": {
+        "id": "120249494524770618",
+        "name": "LS - CrioSlim 20kg - Osasco"
+      },
+      "ad": {
+        "id": "120249494527710618",
+        "name": "LS - CrioSlim - Reel 20kg",
+        "creative_id": "2698022677318582"
+      }
+    },
+    {
+      "id": "120249494557620618",
+      "name": "LS - Remarketing VideoView - WhatsApp",
+      "status": "ACTIVE",
+      "effective_status": "ACTIVE",
+      "daily_budget": 20,
+      "creative": "Reel — CrioSlim 30 dias (mesmo vídeo da campanha CrioSlim) · @clinica.leveslim",
+      "audience": "Feminino, 18–65 · Osasco (cidade) · Público VideoView RKMT · Advantage+ desligado",
+      "adset": {
+        "id": "120249494558240618",
+        "name": "LS - Remarketing VideoView - Osasco"
+      },
+      "ad": {
+        "id": "120249494559180618",
+        "name": "LS - Remarketing VideoView - Reel CrioSlim 30 Dias",
+        "creative_id": "1181903334411047"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "level": "campanha",
+      "name": "LS - Lipedema - WhatsApp",
+      "parent": null,
+      "status": "ACTIVE",
+      "effective_status": "ACTIVE",
+      "spend": 0,
+      "impressions": 0,
+      "reach": 0,
+      "clicks": 0,
+      "ctr": null,
+      "cpc": null,
+      "cpm": null,
+      "conversations": 0,
+      "cost_per_conversation": null,
+      "daily_budget": 25
+    },
+    {
+      "level": "conjunto",
+      "name": "LS - Lipedema - Osasco",
+      "parent": "LS - Lipedema - WhatsApp",
+      "status": "PAUSED",
+      "effective_status": "PAUSED",
+      "spend": 0,
+      "impressions": 0,
+      "reach": 0,
+      "clicks": 0,
+      "ctr": null,
+      "cpc": null,
+      "cpm": null,
+      "conversations": 0,
+      "cost_per_conversation": null,
+      "daily_budget": null
+    },
+    {
+      "level": "anuncio",
+      "name": "LS - Lipedema - Reel Dor",
+      "parent": "LS - Lipedema - WhatsApp",
+      "status": "PAUSED",
+      "effective_status": "PAUSED",
+      "spend": 0,
+      "impressions": 0,
+      "reach": 0,
+      "clicks": 0,
+      "ctr": null,
+      "cpc": null,
+      "cpm": null,
+      "conversations": 0,
+      "cost_per_conversation": null,
+      "daily_budget": null
+    },
+    {
+      "level": "campanha",
+      "name": "LS - CrioSlim - WhatsApp",
+      "parent": null,
+      "status": "ACTIVE",
+      "effective_status": "ACTIVE",
+      "spend": 0,
+      "impressions": 0,
+      "reach": 0,
+      "clicks": 0,
+      "ctr": null,
+      "cpc": null,
+      "cpm": null,
+      "conversations": 0,
+      "cost_per_conversation": null,
+      "daily_budget": 25
+    },
+    {
+      "level": "conjunto",
+      "name": "LS - CrioSlim - Osasco",
+      "parent": "LS - CrioSlim - WhatsApp",
+      "status": "PAUSED",
+      "effective_status": "PAUSED",
+      "spend": 0,
+      "impressions": 0,
+      "reach": 0,
+      "clicks": 0,
+      "ctr": null,
+      "cpc": null,
+      "cpm": null,
+      "conversations": 0,
+      "cost_per_conversation": null,
+      "daily_budget": null
+    },
+    {
+      "level": "anuncio",
+      "name": "LS - CrioSlim - Reel 30 Dias",
+      "parent": "LS - CrioSlim - WhatsApp",
+      "status": "PAUSED",
+      "effective_status": "PAUSED",
+      "spend": 0,
+      "impressions": 0,
+      "reach": 0,
+      "clicks": 0,
+      "ctr": null,
+      "cpc": null,
+      "cpm": null,
+      "conversations": 0,
+      "cost_per_conversation": null,
+      "daily_budget": null
+    },
+    {
+      "level": "campanha",
+      "name": "LS - CrioSlim 20kg - WhatsApp",
+      "parent": null,
+      "status": "ACTIVE",
+      "effective_status": "ACTIVE",
+      "spend": 0,
+      "impressions": 0,
+      "reach": 0,
+      "clicks": 0,
+      "ctr": null,
+      "cpc": null,
+      "cpm": null,
+      "conversations": 0,
+      "cost_per_conversation": null,
+      "daily_budget": 25
+    },
+    {
+      "level": "conjunto",
+      "name": "LS - CrioSlim 20kg - Osasco",
+      "parent": "LS - CrioSlim 20kg - WhatsApp",
+      "status": "PAUSED",
+      "effective_status": "PAUSED",
+      "spend": 0,
+      "impressions": 0,
+      "reach": 0,
+      "clicks": 0,
+      "ctr": null,
+      "cpc": null,
+      "cpm": null,
+      "conversations": 0,
+      "cost_per_conversation": null,
+      "daily_budget": null
+    },
+    {
+      "level": "anuncio",
+      "name": "LS - CrioSlim - Reel 20kg",
+      "parent": "LS - CrioSlim 20kg - WhatsApp",
+      "status": "PAUSED",
+      "effective_status": "PAUSED",
+      "spend": 0,
+      "impressions": 0,
+      "reach": 0,
+      "clicks": 0,
+      "ctr": null,
+      "cpc": null,
+      "cpm": null,
+      "conversations": 0,
+      "cost_per_conversation": null,
+      "daily_budget": null
+    },
+    {
+      "level": "campanha",
+      "name": "LS - Remarketing VideoView - WhatsApp",
+      "parent": null,
+      "status": "ACTIVE",
+      "effective_status": "ACTIVE",
+      "spend": 0,
+      "impressions": 0,
+      "reach": 0,
+      "clicks": 0,
+      "ctr": null,
+      "cpc": null,
+      "cpm": null,
+      "conversations": 0,
+      "cost_per_conversation": null,
+      "daily_budget": 20
+    },
+    {
+      "level": "conjunto",
+      "name": "LS - Remarketing VideoView - Osasco",
+      "parent": "LS - Remarketing VideoView - WhatsApp",
+      "status": "PAUSED",
+      "effective_status": "PAUSED",
+      "spend": 0,
+      "impressions": 0,
+      "reach": 0,
+      "clicks": 0,
+      "ctr": null,
+      "cpc": null,
+      "cpm": null,
+      "conversations": 0,
+      "cost_per_conversation": null,
+      "daily_budget": null
+    },
+    {
+      "level": "anuncio",
+      "name": "LS - Remarketing VideoView - Reel CrioSlim 30 Dias",
+      "parent": "LS - Remarketing VideoView - WhatsApp",
+      "status": "PAUSED",
+      "effective_status": "PAUSED",
+      "spend": 0,
+      "impressions": 0,
+      "reach": 0,
+      "clicks": 0,
+      "ctr": null,
+      "cpc": null,
+      "cpm": null,
+      "conversations": 0,
+      "cost_per_conversation": null,
+      "daily_budget": null
+    }
+  ]
+}
